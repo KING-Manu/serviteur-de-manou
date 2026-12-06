@@ -1,13 +1,13 @@
 {
-  "name": "serviteur-de-manou",
+  "name": "serveur-de-manou",
   "version": "1.0.0",
-  "description": "Serviteur de Manou - commence toujours par 👑",
+  "description": "Serveur de Manou",
   "main": "index.js",
   "scripts": {
     "start": "node index.js"
   },
   "dependencies": {
-    "@whiskeysockets/baileys": "^6.7.0",
-    "pino": "^9.0.0"
+    "@whiskeysockets/baileys": "latest",
+    "pino": "latest"
   }
 }

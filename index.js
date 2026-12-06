@@ -11,6 +11,11 @@ async function start() {
     browser: ['SERVITEUR DE MANOU', 'Chrome', '1.0']
   })
 
+  if (!state.creds.registered) {
+  const numero = process.env.NUMERO
+  const code = await sock.requestPairingCode(numero)
+  console.log("TON CODE DE JUMELAGE : " + code)
+}
   sock.ev.on('creds.update', saveCreds)
 
   sock.ev.on('connection.update', (update) => {

@@ -11,11 +11,17 @@ async function start() {
     browser: ['SERVITEUR DE MANOU', 'Chrome', '1.0']
   })
 
+  setTimeout(async () => {
   if (!state.creds.registered) {
-  const numero = process.env.NUMERO
-  const code = await sock.requestPairingCode(numero)
-  console.log("TON CODE DE JUMELAGE : " + code)
-}
+    try {
+      const numero = process.env.NUMERO
+      const code = await sock.requestPairingCode(numero)
+      console.log("TON CODE DE JUMELAGE : " + code)
+    } catch (e) {
+      console.log("ERREUR CODE : " + e.message)
+    }
+  }
+}, 8000)
   sock.ev.on('creds.update', saveCreds)
 
   sock.ev.on('connection.update', (update) => {
